@@ -283,9 +283,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "mbrotli"
-version = "0.5.22"
+version = "0.5.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0fa023a28f1a1ddeee30eec18eb4c04023eaccc14154c0e96aff20abf8b319a"
+checksum = "f9800f1043f87166734ce06a693b395ab75f71bb8ae0f6090b13e2a7ec17387d"
 dependencies = [
  "borrowed-buf",
  "branches",
