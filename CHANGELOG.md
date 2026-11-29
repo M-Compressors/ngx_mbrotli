@@ -1,5 +1,11 @@
 # ngx_mbrotli
 
+## 0.5.0 — 2026-11-29
+
+### Minor changes
+
+- [75c4162](https://github.com/M-Compressors/ngx_mbrotli/commit/75c416294e73b2922a1330065dcfaa53155404e9) Support building against Angie. ngx-rust now comes from git, pinned to a commit on its main branch, until a release includes Angie support (nginx/ngx-rust#349). CI now also runs the unit and integration tests against Angie 1.12.6, and against NGINX 1.30.8 and 1.31.10 and freenginx 1.31.6. — Thanks @Mnwa!
+
 ## 0.4.9 — 2026-11-13
 
 ### Patch changes
