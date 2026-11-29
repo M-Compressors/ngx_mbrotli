@@ -118,12 +118,12 @@ static mut PARALLEL_TASKS_BOUNDS: ngx_conf_num_bounds_t = ngx_conf_num_bounds_t 
     high: MAX_PARALLEL_TASKS,
 };
 
-const ANY_CONF: u32 = NGX_HTTP_MAIN_CONF | NGX_HTTP_SRV_CONF | NGX_HTTP_LOC_CONF;
+const ANY_CONF: ngx_uint_t = NGX_HTTP_MAIN_CONF | NGX_HTTP_SRV_CONF | NGX_HTTP_LOC_CONF;
 
 static mut COMMANDS: [ngx_command_t; 14] = [
     ngx_command_t {
         name: ngx_string!("brotli"),
-        type_: (ANY_CONF | NGX_HTTP_LIF_CONF | NGX_CONF_FLAG) as ngx_uint_t,
+        type_: ANY_CONF | NGX_HTTP_LIF_CONF | NGX_CONF_FLAG,
         set: Some(ngx_conf_set_flag_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, enable),
@@ -131,7 +131,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_buffers"),
-        type_: (ANY_CONF | NGX_CONF_TAKE2) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE2,
         set: Some(ngx_conf_set_bufs_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, bufs),
@@ -139,7 +139,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_types"),
-        type_: (ANY_CONF | NGX_CONF_1MORE) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_1MORE,
         set: Some(ngx_http_types_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, types_keys),
@@ -147,7 +147,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_comp_level"),
-        type_: (ANY_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE1,
         set: Some(ngx_conf_set_num_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, quality),
@@ -155,7 +155,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_window"),
-        type_: (ANY_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE1,
         set: Some(ngx_conf_set_size_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, lg_win),
@@ -163,7 +163,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_min_length"),
-        type_: (ANY_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE1,
         set: Some(ngx_conf_set_size_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, min_length),
@@ -171,7 +171,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_reuse_memory"),
-        type_: (ANY_CONF | NGX_CONF_FLAG) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_FLAG,
         set: Some(ngx_conf_set_flag_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, reuse_memory),
@@ -179,7 +179,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_retention_policy"),
-        type_: (ANY_CONF | NGX_CONF_TAKE12) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE12,
         set: Some(set_retention_policy),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: 0,
@@ -187,7 +187,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_thread_pool"),
-        type_: (ANY_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE1,
         set: Some(set_thread_pool),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: 0,
@@ -195,7 +195,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_parallel_segment_size"),
-        type_: (ANY_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE1,
         set: Some(ngx_conf_set_size_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, segment_size),
@@ -203,7 +203,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_parallel_tasks"),
-        type_: (ANY_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: ANY_CONF | NGX_CONF_TAKE1,
         set: Some(ngx_conf_set_num_slot),
         conf: NGX_HTTP_LOC_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterConf, parallel_tasks),
@@ -211,7 +211,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_idle_encoders"),
-        type_: (NGX_HTTP_MAIN_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: NGX_HTTP_MAIN_CONF | NGX_CONF_TAKE1,
         set: Some(ngx_conf_set_num_slot),
         conf: NGX_HTTP_MAIN_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterMainConf, idle_encoders),
@@ -219,7 +219,7 @@ static mut COMMANDS: [ngx_command_t; 14] = [
     },
     ngx_command_t {
         name: ngx_string!("brotli_parallel_compressors"),
-        type_: (NGX_HTTP_MAIN_CONF | NGX_CONF_TAKE1) as ngx_uint_t,
+        type_: NGX_HTTP_MAIN_CONF | NGX_CONF_TAKE1,
         set: Some(set_parallel_compressors),
         conf: NGX_HTTP_MAIN_CONF_OFFSET,
         offset: core::mem::offset_of!(FilterMainConf, parallel_compressors),
@@ -712,7 +712,7 @@ unsafe extern "C" fn set_retention_policy(
         (b"release_all", None) => RetentionPolicy::ReleaseAll,
         (b"bounded", Some(size)) => {
             let max_bytes = unsafe { ngx_parse_size(size) };
-            if max_bytes == NGX_ERROR as isize {
+            if max_bytes == NGX_ERROR {
                 ngx_conf_log_error!(
                     NGX_LOG_EMERG,
                     cf,
