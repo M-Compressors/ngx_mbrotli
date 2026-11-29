@@ -1,0 +1,33 @@
+[book]
+title = "ngx_mbrotli"
+authors = ["M-Compressors"]
+description = "Brotli compression for NGINX in Rust: installation, configuration, thread pools, directive reference and benchmarks."
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "target/book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+mathjax-support = false
+git-repository-url = "https://github.com/M-Compressors/ngx_mbrotli"
+edit-url-template = "https://github.com/M-Compressors/ngx_mbrotli/edit/main/{path}"
+site-url = "/ngx_mbrotli/"
+additional-css = ["book-theme/custom.css"]
+no-section-label = true
+
+[output.html.playground]
+runnable = false
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true
+limit-results = 20
+use-boolean-and = true

@@ -4,8 +4,8 @@ contact_links:
     url: https://github.com/M-Compressors/ngx_mbrotli/security/advisories/new
     about: Report vulnerabilities privately, not as public issues.
   - name: Configuration directives
-    url: https://github.com/M-Compressors/ngx_mbrotli#configuration-directives
-    about: Every directive, its default and context are documented in the README.
+    url: https://m-compressors.github.io/ngx_mbrotli/directives.html
+    about: Every directive, its default and context are documented on the documentation website.
   - name: Encoder issues
     url: https://github.com/M-Compressors/mbrotli/issues
     about: Problems with the Brotli encoder itself belong in mbrotli.
