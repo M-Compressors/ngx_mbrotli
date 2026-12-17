@@ -154,7 +154,7 @@ jobs:
         with:
           pattern: package-*
           path: ${{ runner.temp }}/packages
-      - uses: cloudsmith-io/cloudsmith-cli-action@43ad6309c0e532af72d816fb256fa2f3161f765a # v3.3.1
+      - uses: cloudsmith-io/cloudsmith-cli-action@b8b25737af58a0fbd0123926518dd334d23c4d5c # v3.5.0
         with:
           cli-version: 1.27.0
           oidc-namespace: m-compressors
